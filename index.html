@@ -173,7 +173,7 @@ h2.sec{font-family:var(--f-display);font-weight:400;font-size:26px;margin:4px 0 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);background:var(--raised);border-radius:10px;padding:10px;font-family:var(--f-mono);font-size:12px}
 .note{font-size:13px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:500;z-index:60;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:500;z-index:60;width:max-content;max-width:calc(100% - 32px)}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px}
 .acct{position:absolute;right:0;top:4px;border:1px solid rgb(255 255 255 / .35);background:rgb(255 255 255 / .08);color:var(--deep-ink);border-radius:999px;padding:6px 14px;font-weight:500;font-size:14px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acct.on{background:rgb(111 208 143 / .2);border-color:rgb(111 208 143 / .6)}
@@ -254,6 +254,54 @@ footer a{color:inherit}
 .snav button:disabled{opacity:.35;cursor:default}
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:0 2px 8px rgb(0 0 0 / .25)}
 @media (min-width:761px){.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px;margin-top:8px}}
+/* Filtres repliables (bouton visible seulement sur téléphone) */
+.adv{display:contents}
+.ftoggle{display:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;font-weight:700;white-space:nowrap;align-items:center;gap:6px}
+.ftoggle b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-family:var(--f-mono)}
+.ftoggle[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+/* Barre de navigation du bas (téléphone) */
+.bnav{display:none}
+.prefs{display:none}
+@media (max-width:760px){
+  .top{padding-block:12px 12px}
+  .brand h1{font-size:28px}
+  .brand .runes,.sub{display:none}
+  .acct{position:absolute;right:0;top:2px;margin:0;max-width:44%;padding:5px 12px;font-size:13px}
+  .games{margin-top:8px}
+  .games button{padding:5px 12px;font-size:13px}
+  .sync{display:flex;margin-top:6px;font-size:12px;white-space:nowrap;overflow:hidden}
+  .sync span{overflow:hidden;text-overflow:ellipsis}
+  nav.tabs{display:none}
+  main{padding-block:12px calc(96px + env(safe-area-inset-bottom,0px))}
+  .sets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .sets::-webkit-scrollbar,.status::-webkit-scrollbar{display:none}
+  .sets .chip{flex-shrink:0;padding:6px 12px}
+  .progress{margin-top:10px;gap:4px 12px}
+  .progress .big{font-size:24px}
+  .progress .val b{font-size:17px}
+  .legend{display:none}
+  .tools{margin-top:10px;grid-template-columns:minmax(0,1fr) auto}
+  .tools input{grid-column:auto}
+  .ftoggle{display:inline-flex}
+  .adv{display:none}
+  .tools.open .adv{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px}
+  .tools.open .prefs{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+  .sets .pref,.sets>span{display:none}
+  .status{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;margin-top:8px}
+  .status button{flex-shrink:0}
+  .status .dens{margin-left:0}
+  .count{margin:8px 0 8px;font-size:13px}
+  .bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgb(0 0 0 / .12)}
+  .bnav button{border:0;background:transparent;color:var(--muted);display:grid;justify-items:center;gap:2px;padding:6px 0 4px;font-size:10.5px;font-weight:500;min-height:52px;border-radius:12px;min-width:0}
+  .bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bnav button[aria-current="page"]{color:var(--accent);font-weight:700}
+  .bnav button[aria-current="page"] svg{background:var(--accent-soft);border-radius:999px;padding:3px 12px;width:46px;height:28px;box-sizing:border-box;margin-block:-3px}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:12px 16px}
+  .totop{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:761px){.totop{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -283,10 +331,14 @@ footer a{color:inherit}
     <div class="progress" id="progress"></div>
     <div class="tools">
       <input id="q" type="search" placeholder="Chercher un nom, un type ou un n°" aria-label="Recherche">
+      <button class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="adv">Filtres</button>
+      <div class="adv" id="adv">
       <select id="f-rar" aria-label="Rareté"></select>
       <select id="f-col" aria-label="Couleur"></select>
       <select id="f-var" aria-label="Version"></select>
       <select id="f-sort" aria-label="Tri"><option value="num">Tri : numéro</option><option value="price">Tri : prix ↓</option><option value="name">Tri : nom</option><option value="owned">Tri : possédées d'abord</option></select>
+      <div class="prefs" id="prefs"></div>
+      </div>
     </div>
     <div class="status" id="status"></div>
     <p class="count" id="count" aria-live="polite"></p>
@@ -331,6 +383,7 @@ footer a{color:inherit}
   </section>
 </main>
 <footer id="foot"></footer>
+<nav class="bnav" id="bnav" aria-label="Navigation"><button data-view="dex"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="9" rx="1.5"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="1.5"/><rect x="13.5" y="14.5" width="7.5" height="6.5" rx="1.5"/></svg><span>Classeur</span></button><button data-view="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg><span>Stats</span></button><button data-view="trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Échanges</span></button><button data-view="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Achats</span></button><button data-view="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.2.2 3.7 1.7 4.1 4.4"/></svg><span>Amis</span></button><button data-view="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 7.3 10 4.3 4.3 0 0 0 7 18.5z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/></svg><span>Sauvegarde</span></button></nav>
 <button class="fab" id="scan-open" hidden aria-label="Scanner des cartes avec la caméra">📷 Scanner</button>
 <div id="scan-root"></div>
 <div id="sheet-root"></div>
@@ -458,7 +511,7 @@ async function refreshRB(force){
     const cards=buildRB(items,P&&P.products);const fetched=Date.now();
     setRB(cards,"cache",fetched);foldRBDups();rbFileAt=P?P.at:"";rbHasPrices=!!P;lsSet(LSRB,JSON.stringify({v:RB_V,cards,fetched,at:rbFileAt,src:P?"file":"live"}));
     if(ui.game==="rb"){renderFilters();renderAll()}if(force)toast("Cartes Riftbound mises à jour")}
-  catch(e){if(force||!RB.length)toast("Les cartes Riftbound ne se chargent pas (hors ligne ?)")}
+  catch(e){if(force||(!RB.length&&ui.game==="rb"))toast("Les cartes Riftbound ne se chargent pas (hors ligne ?)")}
   updateSync()}
 let rbFileAt="",rbHasPrices=false;try{const d=JSON.parse(lsGet(LSRB)||"null");if(d){rbFileAt=d.at||"";rbHasPrices=d.src==="file"}}catch(e){}
 function rbText(t){return esc(t).replace(/&amp;gt;/g,"&gt;").replace(/:rb_energy_(\d+):/g,'<span class="tok">$1</span>').replace(/:rb_might:/g,'<span class="tok" title="Might">⚔</span>')
@@ -528,7 +581,8 @@ function updateSync(){if(ui.game==="rb"){const d=rbAt?new Date(rbAt).toLocaleStr
 function renderSets(){const n=s=>CARDS.filter(c=>s==="all"||c.set===s).length;
   document.getElementById("sets").innerHTML=[...GAMES[ui.game].sets,["all","Tout"]].filter(([s])=>n(s)).map(([s,l])=>
     '<button class="chip" data-set="'+s+'" aria-pressed="'+(ui.set===s)+'">'+l+' <small>'+n(s)+'</small></button>').join("")+
-    (ui.game==="hob"?'<button class="chip" id="lang" aria-label="Changer la langue des cartes" style="margin-left:auto">'+(ui.lang==="fr"?"🇫🇷 Français":"🇬🇧 English")+'</button>':'<span style="margin-left:auto"></span>')+'<button class="chip" id="cur" aria-label="Changer la devise">'+({chf:"CHF",eur:"€ EUR",usd:"$ USD"}[ui.cur])+'</button>'}
+    (ui.game==="hob"?'<button class="chip pref" id="lang" aria-label="Changer la langue des cartes" style="margin-left:auto">'+(ui.lang==="fr"?"🇫🇷 Français":"🇬🇧 English")+'</button>':'<span style="margin-left:auto"></span>')+'<button class="chip pref" id="cur" aria-label="Changer la devise">'+({chf:"CHF",eur:"€ EUR",usd:"$ USD"}[ui.cur])+'</button>';
+  const pm=document.getElementById("prefs");if(pm)pm.innerHTML=(ui.game==="hob"?'<button class="chip" data-pref="lang">Cartes : '+(ui.lang==="fr"?"français":"anglais")+'</button>':'')+'<button class="chip" data-pref="cur">Prix en '+({chf:"CHF",eur:"euros",usd:"dollars"}[ui.cur])+'</button>'}
 const RCOL={c:"#6b7069",u:"#8d9ba6",r:"#c39a2c",m:"#d4602f",e:"#8f4fc9",s:"#d4602f",p:"#2f8f9a"};
 function renderProgress(){const list=CARDS.filter(inSet),own=list.filter(c=>qty(c.k)>0),pct=list.length?own.length/list.length*100:0;let val=0;list.forEach(c=>val+=valueOf(c.k));
   const seg=GAMES[ui.game].rar.map(r=>({r,n:own.filter(c=>c.r===r).length})).filter(x=>list.some(c=>c.r===x.r));
@@ -562,7 +616,8 @@ function tileHTML(c){const e=E(c.k),n=e.n+e.f;
       (c.fin.includes("f")?'<div class="qrow">'+qn(e.f,"foil")+'<button class="quick f" data-quick="'+c.k+'" data-m="f" title="Ajouter une foil" aria-label="Ajouter une foil de '+esc(N(c))+'">✦</button></div>':"")+
       '<div class="qrow">'+qn(e.t,"à échanger")+'<button class="quick t" data-quick="'+c.k+'" data-m="t" title="Mettre une à échanger" aria-label="Mettre un exemplaire de '+esc(N(c))+' à échanger">⇄</button></div></div>'+
     '<div class="cap"><span class="no"><span class="gem '+c.r+'" title="'+RAR[c.r]+'"></span>'+(ui.set==="all"?c.set.toUpperCase()+" ":"")+c.cn.padStart(3,"0")+'</span>'+(c.v!=="N"?'<span class="nm" style="font-weight:500;color:var(--muted)">'+VAR[c.v]+'</span>':'<span class="nm"></span>')+'<span class="pr">'+money(best(c))+'</span></div></div>'}
-function renderGrid(){const l=filtered(),g=document.getElementById("grid");g.classList.toggle("big",ui.big);
+function updFilterBtn(){const b=document.getElementById("ftoggle");if(!b)return;const n=[ui.rar,ui.col,ui.v].filter(Boolean).length+(ui.sort!=="num"?1:0);b.innerHTML="Filtres"+(n?" <b>"+n+"</b>":"");b.setAttribute("aria-label",n?"Filtres, "+n+" actif"+(n>1?"s":""):"Filtres")}
+function renderGrid(){updFilterBtn();const l=filtered(),g=document.getElementById("grid");g.classList.toggle("big",ui.big);
   // Retrouver l'élément qui avait le focus après le nouveau rendu de la grille
   const a=document.activeElement,fk=a&&g.contains(a)?(a.dataset.quick?'[data-quick="'+CSS.escape(a.dataset.quick)+'"][data-m="'+a.dataset.m+'"]':'[data-k="'+CSS.escape(a.dataset.k||"")+'"]'):null;
   document.getElementById("count").textContent=l.length+" carte"+(l.length>1?"s":"")+" affichée"+(l.length>1?"s":"");
@@ -684,7 +739,8 @@ function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navig
 
 /* ---------- navigation ---------- */
 function setView(v,push){if(!VIEWS.includes(v))v="dex";const ch=v!==ui.view;viewing=null;ui.view=v;if(push&&ch)history.pushState({},"","#"+v);showView();if(ch)scrollTo(0,0)}
-function showView(){document.querySelectorAll("nav.tabs button").forEach(b=>{const on=b.dataset.view===ui.view;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});saveUI();
+function showView(){document.querySelectorAll("nav.tabs button").forEach(b=>{const on=b.dataset.view===ui.view;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  document.querySelectorAll("#bnav button").forEach(b=>{if(b.dataset.view===ui.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});saveUI();
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="view-"+ui.view);renderAll()}
 function renderChrome(){const G=GAMES[ui.game];document.body.classList.toggle("g-rb",ui.game==="rb");document.getElementById("brand").textContent=G.brand;document.getElementById("runes").textContent=G.runes;document.getElementById("subline").textContent=G.sub;
   document.getElementById("foot").innerHTML=G.foot;document.querySelectorAll("[data-game]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.game===ui.game));document.title=G.brand;const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=ui.game==="rb"?"#141b33":"#1f3a2e"}
@@ -698,10 +754,11 @@ document.addEventListener("click",ev=>{const t=ev.target;
   if(t.closest("[data-reset]")){ui.q=ui.rar=ui.col=ui.v="";ui.status="all";for(const id of ["q","f-rar","f-col","f-var"])document.getElementById(id).value="";saveUI();renderAll();return}
   const nv=t.closest("[data-nav]");if(nv&&openK){navSheet(+nv.dataset.nav);return}
   const gb=t.closest("[data-game]");if(gb){if(ui.game!==gb.dataset.game){ui.game=gb.dataset.game;globalThis.__g=ui.game;viewing=null;ui.set=GAMES[ui.game].defSet;ui.rar="";ui.col="";ui.v="";ui.q="";document.getElementById("q").value="";rebuild();saveUI();renderFilters();updateSync();showView();if(ui.game==="rb")refreshRB(false)}return}
-  const tab=t.closest("nav.tabs button");if(tab){setView(tab.dataset.view,true);return}
+  const tab=t.closest("nav.tabs button, #bnav button");if(tab){setView(tab.dataset.view,true);return}
+  if(t.closest("#ftoggle")){const tl=document.querySelector(".tools"),open=!tl.classList.contains("open");tl.classList.toggle("open",open);document.getElementById("ftoggle").setAttribute("aria-expanded",open);return}
   const ch=t.closest("[data-set]");if(ch){ui.set=ch.dataset.set;saveUI();renderVarSelect();renderAll();return}
-  if(t.closest("#lang")){ui.lang=ui.lang==="fr"?"en":"fr";saveUI();renderAll();return}
-  if(t.closest("#cur")){ui.cur={chf:"eur",eur:"usd",usd:"chf"}[ui.cur]||"chf";saveUI();renderAll();toast(ui.cur==="chf"?"Prix en CHF (Cardmarket converti, taux du "+RATES.date.split("-").reverse().join(".")+")":ui.cur==="eur"?"Prix en euros (Cardmarket)":"Prix en dollars (TCGplayer)");return}
+  if(t.closest("#lang,[data-pref='lang']")){ui.lang=ui.lang==="fr"?"en":"fr";saveUI();renderAll();return}
+  if(t.closest("#cur,[data-pref='cur']")){ui.cur={chf:"eur",eur:"usd",usd:"chf"}[ui.cur]||"chf";saveUI();renderAll();toast(ui.cur==="chf"?"Prix en CHF (Cardmarket converti, taux du "+RATES.date.split("-").reverse().join(".")+")":ui.cur==="eur"?"Prix en euros (Cardmarket)":"Prix en dollars (TCGplayer)");return}
   if(t.closest("#dens")){ui.big=!ui.big;saveUI();renderAll();return}
   const st=t.closest("[data-st]");if(st){ui.status=st.dataset.st;saveUI();renderAll();return}
   const q=t.closest("[data-quick]");if(q){const c=BYK[q.dataset.quick],m=q.dataset.m,e0=E(c.k),nm=short(N(c));
