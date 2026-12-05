@@ -601,8 +601,8 @@ function manaHTML(m){if(!m)return "";return '<span class="mana">'+m.split(" // "
 const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Images déjà vues : pas de fondu quand une vignette est redessinée
 const SEEN=new Set();
-addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.classList.contains("ld")){i.classList.add("ok");const c=i.closest(".card");if(c)SEEN.add(c.dataset.k)}},true);
-addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&i.classList.contains("ld"))i.classList.add("ok")},true);
+document.addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.classList.contains("ld")){i.classList.add("ok");const c=i.closest(".card");if(c)SEEN.add(c.dataset.k)}},true);
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&i.classList.contains("ld"))i.classList.add("ok")},true);
 function toast(t,undo){const r=document.getElementById("toast-root");toast.undo=undo||null;r.innerHTML='<div class="toast">'+esc(t)+(undo?'<button class="linkbtn" data-undo="1" style="color:inherit;margin-left:12px">Annuler</button>':'')+'</div>';clearTimeout(toast.t);toast.t=setTimeout(()=>{const el=r.firstElementChild;toast.undo=null;if(!el||RM()){r.innerHTML="";return}el.classList.add("out");setTimeout(()=>{if(r.firstElementChild===el)r.innerHTML=""},160)},undo?4500:2200)}
 const inSet=c=>ui.set==="all"||c.set===ui.set;
 const scry=c=>c.g==="rb"?"https://www.cardmarket.com/en/Riftbound/Products/Search?searchString="+encodeURIComponent(c.name.replace(/ - /," ")):"https://scryfall.com/card/"+c.set+"/"+encodeURIComponent(c.cn);
@@ -661,6 +661,7 @@ function renderGrid(){updFilterBtn();const l=filtered(),g=document.getElementByI
   const a=document.activeElement,fk=a&&g.contains(a)?(a.dataset.quick?'[data-quick="'+CSS.escape(a.dataset.quick)+'"][data-m="'+a.dataset.m+'"]':'[data-k="'+CSS.escape(a.dataset.k||"")+'"]'):null;
   document.getElementById("count").textContent=l.length+" carte"+(l.length>1?"s":"")+" affichée"+(l.length>1?"s":"");
   g.innerHTML=l.length?l.map(tileHTML).join(""):'<div class="empty" style="grid-column:1/-1">Aucune carte ne correspond. <button class="linkbtn" data-reset="1">Effacer les filtres</button></div>';
+  g.querySelectorAll("img.ld").forEach(i=>{if(i.complete)i.classList.add("ok")});
   if(fk){const el=g.querySelector(fk);if(el)el.focus({preventScroll:true})}}
 
 /* ---------- Fiche ---------- */
