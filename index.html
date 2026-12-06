@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="HobbitDex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cards.scryfall.io">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#eceee6; --surface:#fafaf5; --raised:#ffffff; --ink:#1c241f; --muted:#5b685f; --line:#d3d9cd;
@@ -336,6 +336,141 @@ h2.sec{text-wrap:balance}
   .step button:active{transform:scale(.88)}
   .bnav button:active svg{transform:scale(.9)}
 }
+/* ---------- Vue Livre ---------- */
+.status .vmode{display:inline-flex;flex-shrink:0;padding:3px;gap:2px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.status .vmode button{border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;padding:0 14px;min-height:34px}
+.status .vmode button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bookmode .tools{grid-template-columns:minmax(0,1fr)}
+.bookmode .tools .ftoggle,.bookmode .tools .adv{display:none}
+.bk-host{margin-top:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:center;overflow-x:clip}
+.bk-col{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.bk-stage{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.bk-scale{position:absolute;left:0;top:0;transform-origin:0 0}
+.bk{position:relative;height:584px;color:#3A2B14}
+.bk.spread{width:748px;transition:transform 1.1s cubic-bezier(.6,.04,.3,1)}.bk.single{width:384px}
+.bk.spread.closed{transform:translateX(-187px)}
+.bk-leather{background:#21382B url(cuir.jpg) center/cover}
+body.g-rb .bk-leather{filter:hue-rotate(95deg) saturate(.8)}
+.bk-base{position:absolute;top:0;height:584px}
+.bk-base.l{left:0;width:374px;border-radius:14px 0 0 14px;box-shadow:-10px 26px 44px -22px rgb(0 0 0 / .8)}
+.bk-base.r{left:374px;width:374px;border-radius:0 14px 14px 0;box-shadow:10px 26px 44px -22px rgb(0 0 0 / .8)}
+.bk-base.s{left:0;width:384px;border-radius:4px 14px 14px 4px;box-shadow:0 26px 44px -22px rgb(0 0 0 / .8)}
+.bk-stack{position:absolute;top:15px;height:554px;width:8px;background:repeating-linear-gradient(90deg,#EFE3C4 0 1px,#C8B07E 1px 2px)}
+.bk-stack.r{right:5px;border-radius:0 3px 3px 0}.bk-stack.s{right:4px;border-radius:0 3px 3px 0}
+.bk-stack.l{left:5px;border-radius:3px 0 0 3px;background:repeating-linear-gradient(90deg,#C8B07E 0 1px,#EFE3C4 1px 2px)}
+.bk-base.l,.bk-stack.l{transition:opacity .4s ease-out .6s}.bk.closed .bk-base.l,.bk.closed .bk-stack.l{opacity:0;transition:opacity .25s}
+.bk-parch{background:#EBDDB9 url(parchemin.jpg) 0 0/360px 560px no-repeat}
+.bk-page{position:absolute;top:12px;width:360px;height:560px;overflow:hidden}
+.bk-page.L{left:14px}.bk-page.R{left:374px}.bk-page.S{left:12px}
+.bk-spine{position:absolute;left:362px;top:12px;width:24px;height:560px;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgb(40 25 8 / 0),rgb(40 25 8 / .35) 50%,rgb(40 25 8 / 0))}
+.bk-gut{position:absolute;top:0;bottom:0;width:34px;pointer-events:none}
+.bk-gut.l{left:0;background:linear-gradient(90deg,rgb(60 40 12 / .42),rgb(60 40 12 / 0))}.bk-gut.r{right:0;background:linear-gradient(270deg,rgb(60 40 12 / .42),rgb(60 40 12 / 0))}
+.bk-hd{position:absolute;left:0;right:0;top:13px;text-align:center;font:italic 600 21px 'Cormorant Garamond',Georgia,serif}
+.bk-rg,.bk-cnt{position:absolute;font:italic 500 13px 'Cormorant Garamond',Georgia,serif;color:#6B5432}
+.bk-rg{top:19px}.bk-cnt{bottom:11px}.bk-rg.l,.bk-cnt.l{left:18px}.bk-rg.r,.bk-cnt.r{right:18px}
+.bk-ft{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:italic 500 14px 'Cormorant Garamond',Georgia,serif;color:#6B5432}
+.bk-end{position:absolute;left:0;right:0;top:46%;text-align:center;font:italic 600 22px 'Cormorant Garamond',Georgia,serif;color:#6B5432}
+.bk-grid{position:absolute;left:8px;right:8px;top:50px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px;justify-items:center}
+.pk{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.pk-s{position:relative;width:96px;height:134px;transition:transform .15s ease-out}
+button.pk:hover .pk-s{transform:translateY(-2px)}
+.pk-rc{position:absolute;inset:-3px;border-radius:6px;background:rgb(110 80 30 / .07);box-shadow:inset 0 1px 3px rgb(60 40 10 / .4),inset 0 -1px 0 rgb(255 250 230 / .5)}
+button.pk:focus-visible{outline:none}button.pk:focus-visible .pk-rc{box-shadow:0 0 0 3px #B08A3C}
+.pk-im,.pk-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+.pk-ph{display:grid;place-items:center;padding:8px;box-sizing:border-box;background:rgb(110 80 30 / .12);font:italic 600 12px 'Cormorant Garamond',Georgia,serif;text-align:center;color:#5E4A2A}
+.pk-gh{filter:grayscale(1) contrast(.85) brightness(1.08);opacity:.42}
+.pk-card{position:absolute;inset:0;border-radius:4px;overflow:hidden;box-shadow:0 4px 8px -3px rgb(60 40 10 / .6)}
+.pk-card .pk-ph{background:#d8c79e}
+.pk-gf{position:absolute;left:-5px;top:-5px;width:106px;height:144px;overflow:visible;pointer-events:none}
+.pk-gf rect{fill:none;stroke:#B08A3C;stroke-width:1.5}.pk-gf rect.i{stroke-opacity:.45;stroke-width:.75}
+.pk-x{position:absolute;right:-6px;bottom:-7px;z-index:2;padding:1px 6px;border-radius:999px;background:#3A2B14;color:#F3E7C8;font:600 11px var(--f-mono)}
+.pk-no{font:italic 600 13px/1.15 'Cormorant Garamond',Georgia,serif;color:#5E4A2A}
+.pk.find .pk-rc{animation:bkFind 1.7s ease-out both}@keyframes bkFind{0%,55%{box-shadow:0 0 0 3px #E2C17A,0 0 18px 4px rgb(226 193 122 / .7)}}
+.pk.fly{z-index:5}.pk.fly .pk-card{animation:bkDrop 1s cubic-bezier(.25,.8,.3,1) both}
+@keyframes bkDrop{0%{opacity:0;transform:translateY(-90px) scale(1.26) rotate(-6deg);box-shadow:0 40px 30px -16px rgb(40 25 5 / .45)}30%{opacity:1}68%{transform:translateY(2px) scale(.985) rotate(0);box-shadow:0 3px 6px -2px rgb(40 25 5 / .5)}84%{transform:translateY(-2px) scale(1.008)}100%{transform:none}}
+.pk.fly .pk-gh{animation:bkGh .4s ease-out .7s both}@keyframes bkGh{to{opacity:0}}
+.pk.fly .pk-gf rect{stroke-dasharray:100;animation:bkDraw .9s cubic-bezier(.4,0,.2,1) .72s both}@keyframes bkDraw{from{stroke-dashoffset:100}}
+.pk-glow{position:absolute;inset:-22px;border-radius:16px;pointer-events:none;background:radial-gradient(closest-side,rgb(255 214 120 / .8),rgb(255 214 120 / 0));opacity:0;animation:bkGlow 1.1s ease-out .66s both}
+@keyframes bkGlow{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.pk-sp{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#F4D58A;box-shadow:0 0 6px 2px rgb(255 214 120 / .75);opacity:0;animation:bkSp .95s cubic-bezier(.15,.7,.3,1) .75s both}
+@keyframes bkSp{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+.pk.fly .pk-no{animation:bkLb 1.4s ease-out .8s both}@keyframes bkLb{0%{color:#9A6F12;transform:scale(1.2)}100%{transform:none}}
+.bk-fr{position:absolute;border-radius:4px;pointer-events:none}.bk-fr.o{inset:22px 22px 22px 30px;border:1px solid rgb(176 138 60 / .75)}.bk-fr.i{inset:27px 27px 27px 35px;border:1px solid rgb(176 138 60 / .35)}
+.bk-tt{position:absolute;left:44px;right:36px;top:46px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.bk-tt-k{font:italic 500 15px 'Cormorant Garamond',Georgia,serif;color:#6B5432;letter-spacing:.08em}
+.bk-tt-b{font:700 44px/1 'Cormorant Garamond',Georgia,serif}
+.bk-tt-s{font:italic 500 16px 'Cormorant Garamond',Georgia,serif;color:#5E4A2A;text-wrap:balance}
+.bk-tt-r{width:60%;height:1px;margin:4px 0;background:linear-gradient(90deg,rgb(176 138 60 / 0),#B08A3C,rgb(176 138 60 / 0))}
+.bk-plate{width:220px;height:150px;padding:4px;box-sizing:border-box;background:#C9A85A;box-shadow:0 6px 14px -6px rgb(60 40 10 / .6)}
+.bk-plate img{width:100%;height:100%;object-fit:cover;display:block;border:2px solid #3A2B14;box-sizing:border-box}
+.bk-cap{font:italic 500 13px 'Cormorant Garamond',Georgia,serif;color:#6B5432}
+.bk-tt-n{margin-top:8px;font:500 15px 'Cormorant Garamond',Georgia,serif;color:#5E4A2A}.bk-tt-n b{font-size:28px;font-weight:600;color:#3A2B14}
+.bk-tt-bar{width:220px;height:4px;border-radius:2px;background:rgb(110 80 30 / .18);overflow:hidden}.bk-tt-bar i{display:block;height:100%;background:#B08A3C}
+.bk-tt-go{margin-top:12px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8A6A32;background:#3A2B14;color:#F3E7C8;font:700 14px var(--f-body);display:inline-flex;align-items:center;cursor:pointer}
+.bk-inside{position:absolute;left:0;top:0;width:374px;height:584px;border-radius:14px 0 0 14px;overflow:hidden}
+.bk-inside>.bk-leather,.bk-cvf>.bk-leather,.bk-cvb>.bk-leather{position:absolute;inset:0}
+.bk-ifr{position:absolute;inset:14px 26px 14px 14px;border:1px solid rgb(214 178 98 / .4);border-radius:4px}
+.bk-isp{position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(270deg,rgb(0 0 0 / .5),rgb(0 0 0 / 0))}
+.bk-exl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:160px;padding:16px;background:#EBDDB9;border:1px solid #8A6A32;color:#3A2B14;text-align:center;font:italic 600 19px 'Cormorant Garamond',Georgia,serif}
+.bk-exl b{display:block;margin-top:4px;font:700 24px 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+.bk-cvh{position:absolute;top:0;height:584px;perspective:2000px;perspective-origin:0 50%;z-index:9}.bk-cvh.sp{left:374px;width:374px}.bk-cvh.sg{left:0;width:384px}
+.bk-cov{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+.bk-cov.opening{animation:bkCv 1.1s cubic-bezier(.6,.04,.3,1) both}.bk-cov.closing{animation:bkCv 1.1s cubic-bezier(.6,.04,.3,1) reverse both}@keyframes bkCv{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+.bk-cvf,.bk-cvb{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk-cvf{border:0;padding:0;border-radius:4px 14px 14px 4px;cursor:pointer;color:#F3EFE0;font:inherit;text-align:center;box-shadow:10px 26px 44px -22px rgb(0 0 0 / .85)}
+.bk-cvb{transform:rotateY(180deg);border-radius:14px 4px 4px 14px}
+.bk-cvf>span{position:absolute}
+.bk-cv-sp{left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgb(0 0 0 / .55),rgb(0 0 0 / .1) 70%,rgb(255 255 255 / .06))}
+.bk-cv-f1{inset:16px 16px 16px 28px;border:1.5px solid rgb(214 178 98 / .85);border-radius:4px}.bk-cv-f2{inset:22px 22px 22px 34px;border:1px solid rgb(214 178 98 / .45);border-radius:3px}
+.bk-cv-t{left:28px;right:16px;top:44px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bk-cv-b{font:700 46px/1 'Cormorant Garamond',Georgia,serif;color:#E2C17A;text-shadow:0 1px 0 rgb(0 0 0 / .6),0 0 18px rgb(226 193 122 / .25)}
+.bk-cv-s{font:italic 500 16px 'Cormorant Garamond',Georgia,serif;color:rgb(243 239 224 / .9)}
+.bk-cv-pl{left:52px;right:40px;top:156px;height:222px;padding:5px;background:#C9A85A;box-shadow:0 8px 20px -6px rgb(0 0 0 / .7)}
+.bk-cv-pl>span{display:block;width:100%;height:100%;border:3px solid #1A2A20;box-sizing:border-box;overflow:hidden}.bk-cv-pl img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-cv-cap{left:28px;right:16px;top:390px;font:italic 500 14px 'Cormorant Garamond',Georgia,serif;color:rgb(243 239 224 / .85)}
+.bk-cv-ft{left:28px;right:16px;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.bk-cv-n{font:600 12px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#E2C17A}
+.bk-cv-hint{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:rgb(243 239 224 / .1);border:1px solid rgb(214 178 98 / .55);font:700 13px var(--f-body);animation:bkPulse 2.2s ease-in-out infinite}
+@keyframes bkPulse{50%{opacity:.55}}
+.bk-hinge{position:absolute;top:12px;width:360px;height:560px;perspective:1600px;perspective-origin:0 50%;pointer-events:none;z-index:8}
+.bk-st{position:absolute;left:0;top:0;height:560px;transform-origin:0 50%;transform-style:preserve-3d}
+.bk-sf{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.bk-sf.b{transform:rotateY(180deg)}
+.bk-sf>.bk-parch{position:absolute;top:0;width:360px;height:560px}
+.bk-sh,.bk-cast{position:absolute;inset:0;pointer-events:none}
+.bk-esh{position:absolute;top:12px;height:560px;pointer-events:none;z-index:7}
+.bk-pager{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.bk-pager .pg{min-width:170px;text-align:center;color:var(--muted);font-size:14px}
+.bk-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;padding:0}
+.bk-nav:disabled{opacity:.35;cursor:default}
+.bk-side{flex:1 1 280px;min-width:0;max-width:376px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.bk-side h3{margin:0;font-family:var(--f-display);font-size:24px;font-weight:400}
+.bk-sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}.bk-sum b{color:var(--ink)}
+.bk-sbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bk-sbar i{display:block;height:100%;background:var(--accent)}
+.bk-mh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.bk-miss{list-style:none;margin:0;padding:0}.bk-miss li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.bk-miss .no{width:34px;font-size:13px;color:var(--muted)}.bk-miss .nm{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-miss .pr{font-size:13px;color:var(--muted)}.bk-miss .btn{padding:6px 10px;font-size:13px;min-height:36px}
+.bk-done{margin:4px 0;font:italic 600 18px 'Cormorant Garamond',Georgia,serif;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.bk-nav:active:not(:disabled),.bk-tt-go:active,.status .vmode button:active{transform:scale(.96)}button.pk:active .pk-s{transform:scale(.97)}}
+/* ---------- Animations ---------- */
+.card .fx-ring{position:absolute;left:50%;top:42%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid #E2C17A;pointer-events:none;z-index:3;opacity:0;animation:fxRing .7s ease-out both}
+@keyframes fxRing{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.5)}}
+.card .fx-plus{position:absolute;left:50%;top:34%;translate:-50% 0;z-index:4;pointer-events:none;font:700 20px var(--f-mono);color:var(--accent);text-shadow:0 1px 0 var(--bg),0 0 8px var(--bg);animation:fxUp .9s ease-out both}
+@keyframes fxUp{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
+.progress .big .cu{font-style:normal}
+.progress .bar.in{animation:barIn 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes barIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* La grande image a sa largeur dès l'ouverture (avant le chargement de l'image) */
+.lay .big-img{width:100%}
+.big-img.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;touch-action:pan-y}
+.big-img.tilt::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,30%),rgb(255 255 255 / var(--ga,.1)),transparent 52%)}
+.big-img.holo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color-dodge;opacity:var(--ho,.2);background:linear-gradient(115deg,transparent 20%,rgb(255 90 200 / .55) 36%,rgb(90 220 255 / .55) 50%,rgb(255 240 120 / .55) 64%,transparent 80%);background-size:250% 250%;background-position:var(--px,50%) var(--py,50%)}
+.celeb{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;place-items:center}
+.celeb i{position:absolute;left:50%;top:44%;width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:2px;opacity:0;animation:cf 1.3s cubic-bezier(.15,.7,.3,1) both}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.celeb-b{padding:16px 24px;border-radius:16px;background:#F3EFE0;color:#1F3A2E;text-align:center;box-shadow:0 18px 40px -16px rgb(0 0 0 / .6);animation:cb 2.7s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes cb{0%{opacity:0;transform:scale(.6)}16%{opacity:1;transform:none}84%{opacity:1;transform:none}100%{opacity:0;transform:scale(.96)}}
+.celeb-b small{display:block;font:700 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#6B4E0C}
+.celeb-b b{display:block;margin-top:4px;font:700 23px 'Cormorant Garamond',Georgia,serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -377,6 +512,7 @@ h2.sec{text-wrap:balance}
     <div class="status" id="status"></div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
+    <div class="bk-host" id="book" hidden></div>
   </section>
   <section class="view" role="tabpanel" id="view-stats" hidden></section>
   <section class="view" role="tabpanel" id="view-trade" hidden></section>
@@ -560,12 +696,13 @@ function clean(obj){const out={};if(!obj||typeof obj!=="object")return out;
     if(n||f||t||w)out[k]={n,f,t:Math.min(t,n+f),w};}
   return out;}
 try{coll=clean(JSON.parse(lsGet(LS)||"{}"))}catch(e){}
-const ui={set:"hob",q:"",rar:"",col:"",v:"",sort:"num",status:"all",cur:"chf",view:"dex",big:false,lang:"fr",game:"hob"};
-try{const u=JSON.parse(lsGet(LSU)||"{}");for(const k of ["set","sort","status","cur","big","lang","game","view"])if(u[k]!==undefined)ui[k]=u[k]}catch(e){}
+const ui={set:"hob",q:"",rar:"",col:"",v:"",sort:"num",status:"all",cur:"chf",view:"dex",big:false,lang:"fr",game:"hob",mode:"grid",bk:{}};
+try{const u=JSON.parse(lsGet(LSU)||"{}");for(const k of ["set","sort","status","cur","big","lang","game","view","mode","bk"])if(u[k]!==undefined)ui[k]=u[k]}catch(e){}
 const VIEWS=["dex","stats","trade","buy","friends","save"];{const h=location.hash.slice(1).split("/")[0];if(VIEWS.includes(h))ui.view=h;else if(!VIEWS.includes(ui.view))ui.view="dex"}
 if(!GAMES[ui.game])ui.game="hob";globalThis.__g=ui.game;rebuild();
 if(ui.set!=="all"&&!GAMES[ui.game].sets.some(x=>x[0]===ui.set))ui.set=GAMES[ui.game].defSet;
-function saveUI(){lsSet(LSU,JSON.stringify({set:ui.set,sort:ui.sort,status:ui.status,cur:ui.cur,big:ui.big,lang:ui.lang,game:ui.game,view:ui.view}))}
+if(ui.mode!=="book")ui.mode="grid";if(!ui.bk||typeof ui.bk!=="object")ui.bk={};
+function saveUI(){lsSet(LSU,JSON.stringify({set:ui.set,sort:ui.sort,status:ui.status,cur:ui.cur,big:ui.big,lang:ui.lang,game:ui.game,view:ui.view,mode:ui.mode,bk:ui.bk}))}
 const curColl=()=>viewing?viewing.cards:coll;
 const E=k=>curColl()[k]||{n:0,f:0,t:0,w:false};
 const qty=k=>{const e=curColl()[k];return e?e.n+e.f:0};
@@ -623,20 +760,28 @@ function renderSets(){const n=s=>CARDS.filter(c=>s==="all"||c.set===s).length;
     (ui.game==="hob"?'<button class="chip pref" id="lang" aria-label="Changer la langue des cartes" style="margin-left:auto">'+(ui.lang==="fr"?"🇫🇷 Français":"🇬🇧 English")+'</button>':'<span style="margin-left:auto"></span>')+'<button class="chip pref" id="cur" aria-label="Changer la devise">'+({chf:"CHF",eur:"€ EUR",usd:"$ USD"}[ui.cur])+'</button>';
   const pm=document.getElementById("prefs");if(pm)pm.innerHTML=(ui.game==="hob"?'<button class="chip" data-pref="lang">Cartes : '+(ui.lang==="fr"?"français":"anglais")+'</button>':'')+'<button class="chip" data-pref="cur">Prix en '+({chf:"CHF",eur:"euros",usd:"dollars"}[ui.cur])+'</button>'}
 const RCOL={c:"#6b7069",u:"#8d9ba6",r:"#c39a2c",m:"#d4602f",e:"#8f4fc9",s:"#d4602f",p:"#2f8f9a"};
+function countUp(el,a,b,dur){cancelAnimationFrame(countUp.raf);const t0=performance.now();
+  const f=now=>{const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);if(!el.isConnected)return;el.textContent=Math.round(a+(b-a)*e);if(u<1)countUp.raf=requestAnimationFrame(f)};countUp.raf=requestAnimationFrame(f)}
 function renderProgress(){const list=CARDS.filter(inSet),own=list.filter(c=>qty(c.k)>0),pct=list.length?own.length/list.length*100:0;let val=0;list.forEach(c=>val+=valueOf(c.k));
   const seg=GAMES[ui.game].rar.map(r=>({r,n:own.filter(c=>c.r===r).length})).filter(x=>list.some(c=>c.r===x.r));
-  document.getElementById("progress").innerHTML='<div class="big num">'+own.length+'<span>/ '+list.length+' · '+pct.toFixed(1)+' %</span></div><div class="val">Valeur possédée<b>'+money(val)+'</b></div>'+
-    '<div class="bar" role="img" aria-label="'+pct.toFixed(1)+' % du classeur rempli">'+seg.map(s=>'<i style="width:'+(list.length?s.n/list.length*100:0)+'%;background:'+RCOL[s.r]+'"></i>').join("")+'</div>'+
-    '<div class="legend">'+seg.map(s=>'<span style="--c:'+RCOL[s.r]+'">'+RAR[s.r]+' '+s.n+'/'+list.filter(c=>c.r===s.r).length+'</span>').join("")+'</div>'}
+  // Le nombre de cartes monte jusqu'au vrai total à l'ouverture, quand on change de set, et quand il change
+  const key=ui.game+":"+ui.set+":"+(viewing?viewing.uid:""),prev=renderProgress.st,same=!!prev&&prev.key===key,from=same?prev.n:0;renderProgress.st={key,n:own.length};
+  const anim=!RM()&&from!==own.length&&list.length>0;
+  document.getElementById("progress").innerHTML='<div class="big num"><i class="cu">'+(anim?from:own.length)+'</i><span>/ '+list.length+' · '+pct.toFixed(1)+' %</span></div><div class="val">Valeur possédée<b>'+money(val)+'</b></div>'+
+    '<div class="bar'+(anim&&!same?" in":"")+'" role="img" aria-label="'+pct.toFixed(1)+' % du classeur rempli">'+seg.map(s=>'<i style="width:'+(list.length?s.n/list.length*100:0)+'%;background:'+RCOL[s.r]+'"></i>').join("")+'</div>'+
+    '<div class="legend">'+seg.map(s=>'<span style="--c:'+RCOL[s.r]+'">'+RAR[s.r]+' '+s.n+'/'+list.filter(c=>c.r===s.r).length+'</span>').join("")+'</div>';
+  if(anim)countUp(document.querySelector("#progress .cu"),from,own.length,same?450:1000)}
 function renderFilters(){const G=GAMES[ui.game];
   document.getElementById("f-rar").innerHTML='<option value="">Toutes raretés</option>'+G.rar.filter(r=>CARDS.some(c=>c.r===r)).map(r=>'<option value="'+r+'"'+(ui.rar===r?" selected":"")+'>'+RAR[r]+'</option>').join("");
   document.getElementById("f-col").innerHTML='<option value="">'+G.colLabel+'</option>'+G.cols.filter(k=>CARDS.some(c=>c.cat===k)).map(k=>'<option value="'+k+'"'+(ui.col===k?" selected":"")+'>'+COL[k]+'</option>').join("");
-  document.getElementById("q").placeholder=G.search;renderVarSelect()}
+  document.getElementById("q").placeholder=ui.mode==="book"?"Aller à un n° ou une carte":G.search;renderVarSelect()}
 function renderVarSelect(){const vs=[...new Set(CARDS.filter(inSet).map(c=>c.v))],order=GAMES[ui.game].order;vs.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
   if(ui.v&&!vs.includes(ui.v))ui.v="";
   document.getElementById("f-var").innerHTML='<option value="">Toutes versions</option>'+vs.map(v=>'<option value="'+v+'"'+(ui.v===v?" selected":"")+'>'+(VAR[v]||v)+'</option>').join("")}
 function renderStatus(){const opts=[["all","Toutes"],["own","Possédées"],["miss","Manquantes"],["dup","Doublons"],["wish","Je cherche"],["trade","À échanger"]];
-  document.getElementById("status").innerHTML=opts.map(([k,l])=>'<button data-st="'+k+'" aria-pressed="'+(ui.status===k)+'">'+l+'</button>').join("")+
+  const mode='<div class="vmode" role="group" aria-label="Affichage"><button data-mode="grid" aria-pressed="'+(ui.mode!=="book")+'">Grille</button><button data-mode="book" aria-pressed="'+(ui.mode==="book")+'">Livre</button></div>';
+  if(ui.mode==="book"){document.getElementById("status").innerHTML=mode;return}
+  document.getElementById("status").innerHTML=mode+opts.map(([k,l])=>'<button data-st="'+k+'" aria-pressed="'+(ui.status===k)+'">'+l+'</button>').join("")+
     '<button class="dens" id="dens" aria-pressed="'+ui.big+'">'+(ui.big?"Grandes cartes":"Petites cartes")+'</button>'}
 function filtered(){const q=ui.q.trim().toLowerCase();
   let l=CARDS.filter(c=>inSet(c)&&(!ui.rar||c.r===ui.rar)&&(!ui.col||c.cat===ui.col)&&(!ui.v||c.v===ui.v));
@@ -668,23 +813,32 @@ function renderGrid(){updFilterBtn();const l=filtered(),g=document.getElementByI
 let openK=null,lastFocus=null;
 const sheetHash=k=>"#"+ui.view+"/"+encodeURIComponent(k);
 function openSheet(k){const first=!openK;if(first){lastFocus=document.activeElement;history.pushState({sheet:1},"",sheetHash(k))}else history.replaceState(history.state,"",sheetHash(k));
+  // Animation 4 : l'image part de la vignette (grille ou livre) et grandit jusqu'à la fiche
+  const src=first&&!RM()&&ui.view==="dex"?document.querySelector('#grid:not([hidden]) .card[data-k="'+CSS.escape(k)+'"] .img, #book:not([hidden]) .pk[data-open="'+CSS.escape(k)+'"] .pk-s'):null,sr=src&&src.getBoundingClientRect();
   openK=k;renderSheet();if(first){const s=document.querySelector(".sheet");if(s)s.focus();
-    const sc=document.querySelector("#sheet-root .scrim");if(sc&&s&&!RM()){const mob=matchMedia("(max-width:759px)").matches;
-      sc.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});
-      s.animate([{transform:mob?"translateY(48px)":"translateY(14px) scale(.98)",opacity:.6},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}}}
+    const sc=document.querySelector("#sheet-root .scrim");if(sc&&s&&!RM()){const mob=matchMedia("(max-width:759px)").matches,bi=s.querySelector(".big-img");
+      sc.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"});
+      const br=bi&&bi.getBoundingClientRect();
+      if(sr&&sr.width&&br&&br.width&&sr.bottom>0&&sr.top<innerHeight){
+        bi.animate([{transform:"translate("+(sr.left-br.left)+"px,"+(sr.top-br.top)+"px) scale("+(sr.width/br.width)+","+(sr.height/br.height)+")",transformOrigin:"0 0"},{transform:"none",transformOrigin:"0 0"}],{duration:430,easing:"cubic-bezier(.2,.85,.25,1)"});
+        s.animate([{backgroundColor:"rgba(0,0,0,0)"},{backgroundColor:getComputedStyle(s).backgroundColor}],{duration:280,easing:"ease-out"});
+        [...s.querySelectorAll(".x,.snav,.lay>div:last-child>*")].forEach((el,i)=>el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:300,delay:140+Math.min(i,10)*35,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"}))}
+      else s.animate([{transform:mob?"translateY(48px)":"translateY(14px) scale(.98)",opacity:.6},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}}}
 function closeSheet(){const k=openK;openK=null;const sr=document.getElementById("sheet-root"),sc=sr.firstElementChild;
   if(sc&&k&&!RM()){sc.style.pointerEvents="none";const s=sc.querySelector(".sheet");if(s)s.animate([{transform:"none"},{transform:"translateY(24px)"}],{duration:150,easing:"ease-in",fill:"forwards"});
     sc.animate([{opacity:1},{opacity:0}],{duration:150,easing:"ease-in",fill:"forwards"}).onfinish=()=>sc.remove()}else sr.innerHTML="";if(!k)return;
-  const el=ui.view==="dex"&&document.querySelector('#grid [data-k="'+CSS.escape(k)+'"]')||lastFocus;if(el&&el.isConnected)el.focus({preventScroll:true})}
+  if(BK.pend.size&&ui.view==="dex"&&ui.mode==="book")renderBook();
+  const el=ui.view==="dex"&&document.querySelector('#grid:not([hidden]) [data-k="'+CSS.escape(k)+'"], #book:not([hidden]) .pk[data-open="'+CSS.escape(k)+'"]')||lastFocus;if(el&&el.isConnected)el.focus({preventScroll:true})}
 // Fermer par l'historique pour que le bouton retour du téléphone reste cohérent
 function shut(){if(history.state&&history.state.sheet)history.back();else{closeSheet();history.replaceState({},"","#"+ui.view)}}
-function navSheet(d){const l=filtered().map(c=>c.k),i=l.indexOf(openK),j=i+d;if(i<0||j<0||j>=l.length)return;openSheet(l[j]);const s=document.querySelector(".sheet");if(s)s.scrollTop=0}
+const navList=()=>(ui.view==="dex"&&ui.mode==="book"?bookList():filtered());
+function navSheet(d){const l=navList().map(c=>c.k),i=l.indexOf(openK),j=i+d;if(i<0||j<0||j>=l.length)return;openSheet(l[j]);const s=document.querySelector(".sheet");if(s)s.scrollTop=0}
 function renderSheet(){if(!openK)return;const c=BYK[openK];if(!c){closeSheet();return}const e=E(openK),n=e.n+e.f;
   const stepper=(fld,label,sub)=>'<div class="row"><div class="lbl"><b>'+label+'</b><small>'+sub+'</small></div><div class="step"><button data-step="'+fld+'" data-d="-1" aria-label="Retirer '+label+'">−</button><output>'+e[fld]+'</output><button data-step="'+fld+'" data-d="1" aria-label="Ajouter '+label+'">+</button></div></div>';
-  const prev=document.querySelector(".sheet");const keep=prev?prev.scrollTop:0;const fi=prev?[...prev.querySelectorAll("button,a")].indexOf(document.activeElement):-1;const nl=filtered().map(x=>x.k),ni=nl.indexOf(openK);
+  const prev=document.querySelector(".sheet");const keep=prev?prev.scrollTop:0;const fi=prev?[...prev.querySelectorAll("button,a")].indexOf(document.activeElement):-1;const nl=navList().map(x=>x.k),ni=nl.indexOf(openK);
   document.getElementById("sheet-root").innerHTML='<div class="scrim" data-close="1"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-label="'+esc(N(c))+'"><button class="x" data-close="1" aria-label="Fermer">×</button>'+
    (ni<0?"":'<div class="snav"><button data-nav="-1" aria-label="Carte précédente"'+(ni?"":" disabled")+'>‹</button><span class="num">'+(ni+1)+' / '+nl.length+'</span><button data-nav="1" aria-label="Carte suivante"'+(ni<nl.length-1?"":" disabled")+'>›</button></div>')+
-   '<div class="lay"><div class="big-img'+(c.land?" land":"")+((c.v==="S"||c.v==="G")?" foil":"")+'" style="--band:'+bandOf(c)+'">'+(IM(c)?'<img src="'+esc(IM(c))+'" alt="'+esc(N(c))+'">':"")+'</div><div style="min-width:0">'+
+   '<div class="lay"><div class="big-img'+(c.land?" land":"")+((c.v==="S"||c.v==="G")?" foil":"")+((c.fin==="f"||c.v==="S"||c.v==="G"||e.f>0)&&IM(c)&&!RM()?" tilt holo":"")+'" style="--band:'+bandOf(c)+'">'+(IM(c)?'<img src="'+esc(IM(c))+'" alt="'+esc(N(c))+'">':"")+'</div><div style="min-width:0">'+
    '<div class="meta num">'+c.set.toUpperCase()+' · n° '+c.cn+' · '+RAR[c.r]+(c.artist?' · '+esc(c.artist):'')+'</div><h2>'+esc(N(c))+'</h2>'+(ui.lang==="fr"&&c.nameFr&&c.nameFr!==c.name?'<div class="meta">'+esc(c.name)+'</div>':"")+(ui.lang==="fr"&&dataSrc!=="snapshot"&&c.v!=="D"&&!c.frPrint?'<div class="meta" style="color:var(--warn)">Cette version n\'existe qu\'en anglais</div>':"")+
    '<div class="meta">'+(c.g==="rb"?(c.cost!=null?'<span class="tok">'+c.cost+'</span> ':'')+esc(T(c))+(c.might!=null?' · '+c.might+' ⚔':'')+(c.dom.length?' · '+c.dom.map(d=>COL[d]||d).join(", "):''):manaHTML(c.mana)+' '+esc(T(c))+(c.pt?' · '+c.pt:''))+'</div>'+(X(c)?'<div class="oracle">'+(c.g==="rb"?rbText(X(c)):esc(X(c)))+'</div>':"")+(c.g==="rb"&&c.ax?'<p class="note" style="margin:6px 0 0">Prix approximatif : Cardmarket ne distingue pas clairement cette version des autres.</p>':"")+
    '<div class="facts"><div><small>Version</small><b style="font-family:var(--f-body);font-weight:700">'+VAR[c.v]+'</b></div><div><small>Prix normale</small><b>'+money(pN(c))+'</b></div><div><small>Prix foil</small><b>'+money(pF(c))+'</b></div></div>'+
@@ -693,16 +847,141 @@ function renderSheet(){if(!openK)return;const c=BYK[openK];if(!c){closeSheet();r
    '<div class="row"><div class="lbl"><b>Liste de souhaits</b><small>Pour la retrouver dans « Je cherche »</small></div><button class="toggle" data-wish="1" aria-pressed="'+e.w+'">'+(e.w?"Je la cherche ✓":"Je la cherche")+'</button></div></div>')+
    '<a class="link" href="'+scry(c)+'" target="_blank" rel="noopener">'+(c.g==="rb"?"Chercher sur Cardmarket ↗":"Voir sur Scryfall ↗")+'</a></div></div></div></div>';
   const s=document.querySelector(".sheet");if(s){s.scrollTop=keep;if(fi>=0){const f=s.querySelectorAll("button,a")[fi];(f&&!f.disabled?f:s).focus({preventScroll:true})}}}
-function mutate(k,fn){if(viewing){toast("Classeur de "+viewing.pseudo+" : lecture seule");return}const e=Object.assign({n:0,f:0,t:0,w:false},coll[k]);fn(e);e.n=Math.max(0,e.n);e.f=Math.max(0,e.f);e.t=Math.max(0,Math.min(e.t,e.n+e.f));
-  if(e.n||e.f||e.t||e.w)coll[k]=e;else delete coll[k];persist();refreshTile(k)}
+function mutate(k,fn){if(viewing){toast("Classeur de "+viewing.pseudo+" : lecture seule");return}const was=qty(k)>0;const e=Object.assign({n:0,f:0,t:0,w:false},coll[k]);fn(e);e.n=Math.max(0,e.n);e.f=Math.max(0,e.f);e.t=Math.max(0,Math.min(e.t,e.n+e.f));
+  if(e.n||e.f||e.t||e.w)coll[k]=e;else delete coll[k];persist();if(!was&&qty(k)>0)onGot(k);refreshTile(k)}
+const scOpen=()=>{const r=document.getElementById("scan-root");return !!(r&&r.firstElementChild)};
+function onGot(k){const c=BYK[k];if(!c)return;
+  // Dans le livre, la carte se glisse dans sa pochette (tout de suite, ou quand la fiche ou le scanner se ferme)
+  if(ui.view==="dex"&&ui.mode==="book")(openK||scOpen()?BK.pend:BK.fly).add(k);
+  // Animation 5 : pluie dorée quand une rareté ou tout le set est complet
+  const inS=CARDS.filter(x=>x.set===c.set),inR=inS.filter(x=>x.r===c.r),done=l=>l.every(x=>qty(x.k)>0);
+  const G=GAMES[c.g==="rb"?"rb":"hob"],setName=(G.sets.find(x=>x[0]===c.set)||[0,c.set.toUpperCase()])[1];
+  if(inS.length&&done(inS))setTimeout(()=>celebrate("Set complété",setName+" · "+inS.length+" / "+inS.length),900);
+  else if(inR.length>1&&done(inR))setTimeout(()=>celebrate(RAR[c.r]+"s complétées",setName+" · "+inR.length+" / "+inR.length),900)}
+function celebrate(t1,t2){if(RM()){toast(t1+" · "+t2);return}const el=document.createElement("div");el.className="celeb";el.setAttribute("role","status");
+  const col=["#E2C17A","#C9971F","#F3EFE0","#9AD0A8","#F2D7A0"];let parts="";
+  for(let i=0;i<28;i++){const a=i/28*Math.PI*2+(i%3)*.25,d=140+(i*53%120);parts+='<i style="--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d+90)+'px;--r:'+(i*97%540)+'deg;background:'+col[i%5]+';animation-delay:'+(i%5)*40+'ms"></i>'}
+  el.innerHTML='<div class="celeb-b"><small>'+esc(t1)+'</small><b>'+esc(t2)+'</b></div>'+parts;document.body.appendChild(el);setTimeout(()=>el.remove(),2800)}
 // Redessiner seulement la vignette quand l'ordre et le filtre de la grille ne changent pas (sinon 1000+ vignettes à chaque « + »)
-function refreshTile(k){const g=document.getElementById("grid"),el=ui.view==="dex"&&g.querySelector('.card[data-k="'+CSS.escape(k)+'"]');
+function refreshTile(k){if(ui.view==="dex"&&ui.mode==="book"){renderProgress();renderBook();renderSheet();return}
+  const g=document.getElementById("grid"),el=ui.view==="dex"&&g.querySelector('.card[data-k="'+CSS.escape(k)+'"]');
   if(!el||ui.status!=="all"||ui.sort==="owned"){renderAll();return}
   const a=document.activeElement,m=el.contains(a)&&a.dataset.m,was=el.classList.contains("missing"),ob=el.querySelector(".owned-badge"),before=ob?+ob.textContent.slice(1):0;
   el.outerHTML=tileHTML(BYK[k]);renderProgress();renderSheet();
   const nt=g.querySelector('.card[data-k="'+CSS.escape(k)+'"]'),nb=nt&&nt.querySelector(".owned-badge"),after=nb?+nb.textContent.slice(1):0;
-  if(nt&&!RM()){if(was&&after)nt.classList.add("got");else if(nb&&after>before)nb.classList.add("bump")}
+  if(nt&&!RM()){if(was&&after)nt.classList.add("got");else if(nb&&after>before)nb.classList.add("bump");
+    if((was&&after)||(nb&&after>before))nt.insertAdjacentHTML("beforeend",'<span class="fx-ring"></span><span class="fx-plus">+1</span>')}
   if(m){const b=g.querySelector('[data-quick="'+CSS.escape(k)+'"][data-m="'+m+'"]');if(b)b.focus({preventScroll:true})}}
+
+/* ---------- Vue Livre ---------- */
+const BK={open:false,page:0,anim:null,dirty:false,fly:new Set(),pend:new Set(),find:null,key:"",sw:0};
+const BKW=360,bkKey=()=>ui.game+":"+ui.set;
+function renderMain(){const book=ui.mode==="book";document.body.classList.toggle("bookmode",book);
+  document.getElementById("grid").hidden=book;document.getElementById("count").hidden=book;document.getElementById("book").hidden=!book;
+  document.getElementById("q").placeholder=book?"Aller à un n° ou une carte":GAMES[ui.game].search;if(book)renderBook();else renderGrid()}
+function bookList(){return CARDS.filter(inSet).sort((a,b)=>a.set.localeCompare(b.set)||a.num-b.num||String(a.cn).localeCompare(String(b.cn),"en",{numeric:true}))}
+function bkLayout(){const h=document.getElementById("book"),w=(h&&h.clientWidth)||320;const spread=w>=700,side=spread&&w>=1060,bw=spread?748:384;
+  return {spread,side,bw,bh:584,s:Math.max(.55,Math.min(spread?1:1.06,(w-(side?304:0))/bw))}}
+const bkView=(p,L)=>L.spread?(p<=0?0:(p%2?p:p-1)):Math.max(0,p);
+const bkPages=list=>Math.max(1,Math.ceil(list.length/9));
+const bkPseudo=()=>{if(viewing)return viewing.pseudo;try{return(S.profile&&S.profile.pseudo)||""}catch(e){return ""}};
+function bkSetName(){const G=GAMES[ui.game];return ui.set==="all"?G.name:((G.sets.find(x=>x[0]===ui.set)||[0,G.name])[1])}
+// Illustration de couverture : la carte « Trou de hobbit » pour The Hobbit, sinon une carte marquante du set
+function bkArt(){const set=ui.set==="all"?GAMES[ui.game].defSet:ui.set,rb=ui.game==="rb";
+  let c=!rb&&set==="hob"?BYK["hob-184"]:null;
+  if(!c||!IM(c)){const l=CARDS.filter(x=>x.set===set&&x.v==="N"&&IM(x));c=l.find(x=>x.r==="m"||x.r==="e")||l.find(x=>x.r==="r")||l[0]}
+  if(!c||!IM(c))return null;return {url:rb?IM(c):IM(c).replace("/normal/","/art_crop/"),title:N(c),artist:c.artist||"",rb}}
+const SPK=Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2-Math.PI/2,d=64+(i%3)*12;return '<span class="pk-sp" style="--x:'+Math.round(Math.cos(a)*d*.8)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;animation-delay:'+(.74+(i%4)*.03).toFixed(2)+'s"></span>'}).join("");
+const PK_FRAME='<svg class="pk-gf" viewBox="0 0 106 144" aria-hidden="true"><rect x=".75" y=".75" width="104.5" height="142.5" rx="6" pathLength="100"/><rect class="i" x="3.5" y="3.5" width="99" height="137" rx="4" pathLength="100"/></svg>';
+function bkPocket(c,live){
+  const e=E(c.k),n=e.n+e.f,fly=live&&BK.fly.has(c.k),src=IS(c),no=/^\d+$/.test(c.cn)?c.cn.padStart(3,"0"):c.cn;
+  const im=cls=>src?'<img class="pk-im'+cls+'" decoding="async" src="'+esc(src)+'" srcset="'+esc(IS(c))+' 146w, '+esc(IM(c))+' 488w" sizes="96px" alt="">':'<span class="pk-ph'+cls+'">'+esc(short(N(c)))+'</span>';
+  let h='<span class="pk-rc"></span>'+(fly?'<span class="pk-glow"></span>':'')+(!n||fly?im(" pk-gh"):'');
+  if(n)h+='<span class="pk-card">'+im("")+'</span>'+PK_FRAME+(n>1?'<span class="pk-x">×'+n+'</span>':'');
+  if(fly)h+=SPK;
+  const cls='pk '+(n?"own":"miss")+(fly?" fly":"")+(live&&BK.find===c.k?" find":"");
+  return live?'<button type="button" class="'+cls+'" data-open="'+c.k+'" aria-label="'+esc(N(c))+', n° '+esc(c.cn)+(n?", "+n+" possédée"+(n>1?"s":""):", manquante")+'"><span class="pk-s">'+h+'</span><span class="pk-no">n° '+esc(no)+'</span></button>'
+    :'<span class="'+cls+'"><span class="pk-s">'+h+'</span><span class="pk-no">n° '+esc(no)+'</span></span>'}
+function bkPageHTML(list,p,side,live){const P=bkPages(list);if(p<1||p>P)return '<span class="bk-gut '+(side==="L"?"r":"l")+'"></span>'+(p>P?'<div class="bk-end">Fin du livre</div>':'');
+  const cards=list.slice((p-1)*9,p*9),lab=c=>(ui.set==="all"?c.set.toUpperCase()+" ":"")+c.cn,own=cards.filter(c=>qty(c.k)>0).length,sd=side==="L"?"l":"r";
+  let h='<span class="bk-gut '+(side==="L"?"r":"l")+'"></span><div class="bk-hd">Page '+p+'</div><div class="bk-rg '+sd+'">n° '+esc(lab(cards[0]))+'–'+esc(lab(cards[cards.length-1]))+'</div><div class="bk-grid">';
+  for(const c of cards)h+=bkPocket(c,live);
+  return h+'</div><div class="bk-ft">— '+p+' —</div><div class="bk-cnt '+sd+'">'+own+' / '+cards.length+'</div>'}
+function bkTitleHTML(list,live){const G=GAMES[ui.game],art=bkArt(),own=list.filter(c=>qty(c.k)>0).length,pct=list.length?own/list.length*100:0,sv=ui.bk[bkKey()]||0;
+  const go=sv>1?"Reprendre à la page "+sv:"Ouvrir à la page 1";
+  return '<span class="bk-gut l"></span><span class="bk-fr o"></span><span class="bk-fr i"></span><div class="bk-tt"><div class="bk-tt-k">Livre des cartes</div><div class="bk-tt-b">'+esc(G.brand)+'</div><div class="bk-tt-s">'+esc(bkSetName())+' · '+list.length+' cartes</div><div class="bk-tt-r"></div>'+
+    (art?'<div class="bk-plate"><img src="'+esc(art.url)+'" alt="'+esc(art.title)+(art.artist?", illustration de "+esc(art.artist):"")+'"'+(art.rb?' style="object-position:50% 22%"':'')+'></div><div class="bk-cap">« '+esc(art.title)+' »'+(art.artist?' · '+esc(art.artist):'')+'</div>':'')+
+    '<div class="bk-tt-n"><b>'+own+'</b> cartes rangées sur '+list.length+'</div><div class="bk-tt-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'+
+    (live?'<button type="button" class="bk-tt-go" data-bk="resume">'+go+'</button>':'<span class="bk-tt-go">'+go+'</span>')+'</div>'}
+function bkInsideHTML(){const ps=bkPseudo();return '<span class="bk-leather"></span><span class="bk-ifr"></span><span class="bk-isp"></span><span class="bk-exl">Ex-libris'+(ps?'<b>'+esc(ps)+'</b>':'')+'</span>'}
+function bkCoverHTML(list){const G=GAMES[ui.game],art=bkArt(),own=list.filter(c=>qty(c.k)>0).length;
+  return '<span class="bk-leather"></span><span class="bk-cv-sp"></span><span class="bk-cv-f1"></span><span class="bk-cv-f2"></span><span class="bk-cv-t"><span class="bk-cv-b">'+esc(G.brand)+'</span><span class="bk-cv-s">Livre des cartes · '+esc(bkSetName())+'</span></span>'+
+    (art?'<span class="bk-cv-pl"><span><img src="'+esc(art.url)+'" alt=""'+(art.rb?' style="object-position:50% 22%"':'')+'></span></span><span class="bk-cv-cap">« '+esc(art.title)+' »'+(art.artist?' · illustration de '+esc(art.artist):'')+'</span>':'')+
+    '<span class="bk-cv-ft"><span class="bk-cv-n">'+own+' cartes sur '+list.length+'</span><span class="bk-cv-hint">Toucher pour ouvrir</span></span>'}
+function bkSideHTML(list){const P=bkPages(list),p=BK.page,own=list.filter(c=>qty(c.k)>0).length;
+  if(!BK.open||p===0)return '<aside class="bk-side"><h3>'+(BK.open?"Ta collection":"Ton livre")+'</h3><div class="bk-sum"><span><b>'+own+'</b> / '+list.length+' rangées</span></div><div class="bk-sbar"><i style="width:'+(list.length?own/list.length*100:0).toFixed(1)+'%"></i></div><p class="note" style="margin:0">'+(BK.open?"Tes cartes sont rangées dans l'ordre du set, 9 par page. Les grises sont celles qui te manquent.":"Clique sur le livre pour l'ouvrir.")+'</p></aside>';
+  const cards=list.slice((p-1)*9,Math.min(list.length,(p+1)*9)),have=cards.filter(c=>qty(c.k)>0),miss=cards.filter(c=>!qty(c.k));let val=0;have.forEach(c=>val+=valueOf(c.k));
+  return '<aside class="bk-side"><h3>Pages '+p+(p+1<=P?"–"+(p+1):"")+'</h3><div class="bk-sum"><span><b>'+have.length+'</b> / '+cards.length+' rangées</span><span>Valeur <b>'+money(val)+'</b></span></div><div class="bk-sbar"><i style="width:'+(cards.length?have.length/cards.length*100:0).toFixed(1)+'%"></i></div>'+
+    (miss.length?'<div class="bk-mh">Il te manque</div><ul class="bk-miss">'+miss.map(c=>'<li><span class="gem '+c.r+'" title="'+RAR[c.r]+'"></span><span class="no num">'+esc(c.cn)+'</span><button type="button" class="nm linkbtn" data-open="'+c.k+'" title="'+esc(N(c))+'">'+esc(short(N(c)))+'</button><span class="pr num">'+money(best(c))+'</span>'+(viewing?'':'<button type="button" class="btn ghost" data-bkadd="'+c.k+'" aria-label="Ajouter '+esc(N(c))+'">Ajouter</button>')+'</li>').join("")+'</ul>':'<p class="bk-done">Ces deux pages sont complètes.</p>')+
+    '<p class="note" style="margin:0">Touche une carte pour ouvrir sa fiche.</p></aside>'}
+function renderBook(){const host=document.getElementById("book");if(!host||host.hidden)return;if(BK.anim){BK.dirty=true;return}
+  if(BK.pend.size&&!openK&&!scOpen()){BK.pend.forEach(k=>BK.fly.add(k));BK.pend.clear()}
+  const k=bkKey();if(BK.key!==k){BK.key=k;BK.open=false;BK.page=0}
+  const L=bkLayout(),list=bookList(),P=bkPages(list),closed=!BK.open;BK.page=bkView(Math.min(BK.page,P),L);const p=BK.page;bkLayout.w=host.clientWidth;
+  let h='<div class="bk-col"><div class="bk-stage" style="width:'+Math.round(L.bw*L.s)+'px;height:'+Math.round(L.bh*L.s)+'px"><div class="bk-scale" style="transform:scale('+L.s.toFixed(4)+')"><div class="bk '+(L.spread?"spread":"single")+(closed&&L.spread?" closed":"")+'">';
+  if(L.spread){h+='<span class="bk-base l bk-leather"></span><span class="bk-base r bk-leather"></span><span class="bk-stack l"></span><span class="bk-stack r"></span>';
+    if(closed)h+='<div class="bk-page bk-parch R">'+bkTitleHTML(list,false)+'</div>';
+    else h+=(p===0?'<div class="bk-inside">'+bkInsideHTML()+'</div><div class="bk-page bk-parch R">'+bkTitleHTML(list,true)+'</div>':'<div class="bk-page bk-parch L">'+bkPageHTML(list,p,"L",true)+'</div><div class="bk-page bk-parch R">'+bkPageHTML(list,p+1,"R",true)+'</div>')+'<span class="bk-spine"></span>'}
+  else h+='<span class="bk-base s bk-leather"></span><span class="bk-stack s"></span><div class="bk-page bk-parch S">'+(p===0?bkTitleHTML(list,!closed):bkPageHTML(list,p,"S",true))+'</div>';
+  if(closed)h+='<div class="bk-cvh '+(L.spread?"sp":"sg")+'"><div class="bk-cov"><button type="button" class="bk-cvf" data-bk="open" aria-label="Ouvrir le livre">'+bkCoverHTML(list)+'</button><div class="bk-cvb">'+bkInsideHTML()+'</div></div></div>';
+  h+='</div></div></div>';
+  const nextOk=L.spread?(p===0?P>=1:p+2<=P):p+1<=P,label=closed?"Touche le livre pour l'ouvrir":p===0?"Page de titre":L.spread?"Pages "+p+(p+1<=P?"–"+(p+1):"")+" sur "+P:"Page "+p+" sur "+P;
+  h+='<div class="bk-pager">'+(closed?'<span class="pg">'+label+'</span>':'<button type="button" class="bk-nav" data-bk="prev" aria-label="Page précédente"'+(p===0?" disabled":"")+'>‹</button><span class="pg">'+label+'</span><button type="button" class="bk-nav" data-bk="next" aria-label="Page suivante"'+(nextOk?"":" disabled")+'>›</button>'+(p===0?'<button type="button" class="btn ghost" data-bk="close">Refermer le livre</button>':''))+'</div></div>';
+  if(L.side)h+=bkSideHTML(list);
+  host.innerHTML=h;BK.fly.clear();if(BK.find){const f=BK.find;setTimeout(()=>{if(BK.find===f)BK.find=null},1800)}}
+function bookOpen(){if(BK.open||BK.anim)return;const bk=document.querySelector("#book .bk"),cov=bk&&bk.querySelector(".bk-cov");
+  if(RM()||!cov){BK.open=true;BK.page=0;renderBook();return}
+  BK.anim="cover";cov.classList.add("opening");bk.classList.remove("closed");
+  setTimeout(()=>{BK.anim=null;BK.dirty=false;BK.open=true;BK.page=0;renderBook()},1150)}
+function bookClose(){if(!BK.open||BK.anim||BK.page!==0)return;BK.open=false;renderBook();if(RM())return;
+  const bk=document.querySelector("#book .bk"),cov=bk&&bk.querySelector(".bk-cov");if(!cov)return;
+  BK.anim="cover";cov.classList.add("closing");if(bk.classList.contains("spread")){bk.classList.remove("closed");void bk.offsetWidth;bk.classList.add("closed")}
+  setTimeout(()=>{BK.anim=null;if(BK.dirty){BK.dirty=false;renderBook()}},1150)}
+function bookGo(d){if(!BK.open||BK.anim)return;const L=bkLayout(),list=bookList(),P=bkPages(list),a=BK.page;
+  const b=L.spread?(d>0?(a===0?1:a+2):(a<=1?0:a-2)):a+d;if(b<0||b>P)return;bookTurn(a,b,L,list)}
+function bookTurnTo(p){if(!BK.open||BK.anim)return;const L=bkLayout(),list=bookList(),b=bkView(Math.min(Math.max(1,p),bkPages(list)),L);if(b!==BK.page)bookTurn(BK.page,b,L,list)}
+// Page qui tourne : la feuille est découpée en bandes fines dont on calcule la courbe à chaque image
+function bookTurn(a,b,L,list){if(b>0){ui.bk[bkKey()]=b;saveUI()}
+  const bk=document.querySelector("#book .bk");if(RM()||!bk){BK.page=b;renderBook();return}
+  const lo=Math.min(a,b),hi=Math.max(a,b),fwd=b>a,N=L.spread?10:8,SW=BKW/N,DUR=L.spread?1250:1000;
+  const pg=(p,side)=>p===0?bkTitleHTML(list,false):bkPageHTML(list,p,side,false);
+  let under,front,back="",hx;
+  if(L.spread){under=(lo===0?'<div class="bk-inside">'+bkInsideHTML()+'<span class="bk-cast l"></span></div>':'<div class="bk-page bk-parch L">'+pg(lo,"L")+'<span class="bk-cast l"></span></div>')+'<div class="bk-page bk-parch R">'+pg(hi+1,"R")+'<span class="bk-cast r"></span></div>';
+    front=lo===0?bkTitleHTML(list,false):pg(lo+1,"R");back=pg(hi,"L");hx=374}
+  else{under='<div class="bk-page bk-parch S">'+pg(hi,"S")+'<span class="bk-cast r"></span></div>';front=pg(lo,"S");hx=12}
+  bk.querySelectorAll(".bk-page,.bk-inside,.bk-spine").forEach(x=>x.remove());
+  let st="";for(let k=0;k<N;k++)st+='<div class="bk-st" style="width:'+(SW+.6).toFixed(2)+'px"><div class="bk-sf"><div class="bk-parch" style="left:'+(-k*SW).toFixed(2)+'px">'+front+'</div><span class="bk-sh"></span></div><div class="bk-sf b"><div class="bk-parch" style="left:'+(-(BKW-(k+1)*SW)).toFixed(2)+'px">'+back+'</div><span class="bk-sh"></span></div></div>';
+  bk.insertAdjacentHTML("beforeend",under+(L.spread?'<span class="bk-spine"></span>':'')+'<span class="bk-esh"></span><div class="bk-hinge" style="left:'+hx+'px">'+st+'</div>');
+  const strips=[...bk.querySelectorAll(".bk-st")],casts=[...bk.querySelectorAll(".bk-cast")],esh=bk.querySelector(".bk-esh");
+  BK.anim="turn";const t0=performance.now(),dir=fwd?1:-1;bkFrame(fwd?0:1,dir,N,SW,strips,casts,esh,hx);
+  const frame=now=>{const u=Math.min(1,(now-t0)/DUR);bkFrame(fwd?u:1-u,dir,N,SW,strips,casts,esh,hx);
+    if(u<1)requestAnimationFrame(frame);else{BK.anim=null;BK.dirty=false;BK.page=b;renderBook()}};
+  requestAnimationFrame(frame)}
+function bkFrame(p,dir,N,SW,strips,casts,esh,hx){const e=(1-Math.cos(Math.PI*p))/2,th0=-Math.PI*e,lift=Math.sin(Math.PI*p);
+  // Le bord libre part en premier, la feuille s'arrondit, puis se pose côté reliure d'abord
+  const S=1.15*Math.pow(lift,.85),cc=Math.cos(Math.PI*p),bend=dir>0?-S*(cc+.35):S*(-cc+.35);
+  const ang=[];for(let k=0;k<=N;k++)ang.push(th0+bend*Math.pow(k/N,1.6));
+  const sh=a=>.42*Math.pow(1-Math.abs(Math.cos(a)),1.25);let x=0,z=0;
+  for(let k=0;k<N;k++){const a=(ang[k]+ang[k+1])/2,s0=sh(ang[k]),s1=sh(ang[k+1]),hl=.18*lift*Math.pow(Math.max(0,Math.sin(-a)),3),el=strips[k];
+    el.style.transform="translate3d("+x.toFixed(2)+"px,0,"+z.toFixed(2)+"px) rotateY("+a.toFixed(4)+"rad)";
+    el.children[0].lastElementChild.style.background="linear-gradient(90deg,rgb(40 25 6 / "+s0.toFixed(3)+"),rgb(40 25 6 / "+s1.toFixed(3)+")),linear-gradient(90deg,rgb(255 246 220 / "+hl.toFixed(3)+"),rgb(255 246 220 / 0))";
+    el.children[1].lastElementChild.style.background="linear-gradient(270deg,rgb(40 25 6 / "+(s0*.8).toFixed(3)+"),rgb(40 25 6 / "+(s1*.8).toFixed(3)+"))";
+    x+=SW*Math.cos(a);z-=SW*Math.sin(a)}
+  const c=(.38*lift).toFixed(3);casts.forEach(el=>{el.style.background="linear-gradient("+(el.classList.contains("l")?"270deg":"90deg")+",rgb(30 18 4 / "+c+"),rgb(30 18 4 / 0) 70%)"});
+  if(esh){const w=Math.min(BKW,Math.abs(x))*.5+30,l=x>=0?hx+Math.min(BKW,x)-w*.6:hx+Math.max(-BKW,x)-w*.4;esh.style.left=l.toFixed(1)+"px";esh.style.width=w.toFixed(1)+"px";esh.style.background="radial-gradient(closest-side,rgb(20 12 2 / "+(.32*lift).toFixed(3)+"),rgb(20 12 2 / 0))"}}
+function bookFind(q){q=q.trim().toLowerCase().replace(/^#/,"");if(!q||BK.anim)return;const list=bookList();
+  let i=list.findIndex(c=>c.cn.toLowerCase()===q||String(c.num)===q);if(i<0)i=list.findIndex(c=>[c.name,c.nameFr].some(x=>x&&x.toLowerCase().includes(q)));if(i<0)return;
+  BK.key=bkKey();BK.open=true;BK.page=bkView(Math.floor(i/9)+1,bkLayout());BK.find=list[i].k;ui.bk[bkKey()]=BK.page;saveUI();renderBook()}
 
 /* ---------- Achats ---------- */
 const PRODUCTS=[["pb","Play Booster",1],["pbd","Boîte de 30 Play Boosters",30],["cb","Collector Booster",1],["cbd","Boîte de 12 Collector Boosters",12],
@@ -794,7 +1073,7 @@ function showView(){document.querySelectorAll("nav.tabs button").forEach(b=>{con
 function renderChrome(){const G=GAMES[ui.game];document.body.classList.toggle("g-rb",ui.game==="rb");document.getElementById("brand").textContent=G.brand;document.getElementById("runes").textContent=G.runes;document.getElementById("subline").textContent=G.sub;
   document.getElementById("foot").innerHTML=G.foot;document.querySelectorAll("[data-game]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.game===ui.game));document.title=G.brand;const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=ui.game==="rb"?"#141b33":"#1f3a2e"}
 function renderAll(){renderChrome();{const fb=document.getElementById("scan-open");if(fb)fb.hidden=!(ui.view==="dex"&&!viewing)}document.body.classList.toggle("viewing",!!viewing);if(ui.view==="friends")renderFriends();if(ui.view==="buy")renderBuy();
-  if(ui.view==="dex"){const vb=document.getElementById("viewbar");vb.innerHTML=viewing?'<div class="viewbar"><span>Tu regardes le classeur de <b>'+esc(viewing.pseudo)+'</b> (lecture seule)</span><button class="btn" id="stop-view">Revenir à mon classeur</button></div>':"";renderSets();renderProgress();renderStatus();renderGrid()}
+  if(ui.view==="dex"){const vb=document.getElementById("viewbar");vb.innerHTML=viewing?'<div class="viewbar"><span>Tu regardes le classeur de <b>'+esc(viewing.pseudo)+'</b> (lecture seule)</span><button class="btn" id="stop-view">Revenir à mon classeur</button></div>':"";renderSets();renderProgress();renderStatus();renderMain()}
   if(ui.view==="stats")renderStats();if(ui.view==="trade")renderTrade();if(ui.view==="save"){document.getElementById("export").value=JSON.stringify(coll);updateSync()}renderSheet()}
 
 document.addEventListener("click",ev=>{const t=ev.target;
@@ -802,6 +1081,9 @@ document.addEventListener("click",ev=>{const t=ev.target;
   if(t.closest("#totop")){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
   if(t.closest("[data-reset]")){ui.q=ui.rar=ui.col=ui.v="";ui.status="all";for(const id of ["q","f-rar","f-col","f-var"])document.getElementById(id).value="";saveUI();renderAll();return}
   const nv=t.closest("[data-nav]");if(nv&&openK){navSheet(+nv.dataset.nav);return}
+  const md=t.closest("[data-mode]");if(md){if(ui.mode!==md.dataset.mode){ui.mode=md.dataset.mode;ui.q="";document.getElementById("q").value="";saveUI();renderAll()}return}
+  const bkb=t.closest("[data-bk]");if(bkb){const a=bkb.dataset.bk;if(a==="open")bookOpen();else if(a==="close")bookClose();else if(a==="next")bookGo(1);else if(a==="prev")bookGo(-1);else if(a==="resume")bookTurnTo(ui.bk[bkKey()]||1);return}
+  const bka=t.closest("[data-bkadd]");if(bka){const c=BYK[bka.dataset.bkadd];if(c){mutate(c.k,e=>{if(c.fin.includes("n"))e.n++;else e.f++});toast(short(N(c))+" rangée dans le livre")}return}
   const gb=t.closest("[data-game]");if(gb){if(ui.game!==gb.dataset.game){ui.game=gb.dataset.game;globalThis.__g=ui.game;viewing=null;ui.set=GAMES[ui.game].defSet;ui.rar="";ui.col="";ui.v="";ui.q="";document.getElementById("q").value="";rebuild();saveUI();renderFilters();updateSync();showView();if(ui.game==="rb")refreshRB(false)}return}
   const tab=t.closest("nav.tabs button, #bnav button");if(tab){setView(tab.dataset.view,true);return}
   if(t.closest("#ftoggle")){const tl=document.querySelector(".tools"),open=!tl.classList.contains("open");tl.classList.toggle("open",open);document.getElementById("ftoggle").setAttribute("aria-expanded",open);return}
@@ -818,7 +1100,7 @@ document.addEventListener("click",ev=>{const t=ev.target;
   const step=t.closest("[data-step]");if(step&&openK){const f=step.dataset.step,d=+step.dataset.d;mutate(openK,e=>{e[f]+=d});return}
   if(t.closest("[data-wish]")&&openK){mutate(openK,e=>{e.w=!e.w});return}
   if(t.dataset&&t.dataset.close){shut();return}
-  const op=t.closest("[data-open]");if(op){openSheet(op.dataset.open);return}
+  const op=t.closest("[data-open]");if(op){if(op.closest("#book .bk")&&Date.now()-BK.sw<450)return;openSheet(op.dataset.open);return}
   const card=t.closest(".card");if(card){openSheet(card.dataset.k);return}
   const cp=t.closest("[data-copy]");if(cp){const tr=cp.dataset.copy==="trade";const l=tr?CARDS.filter(c=>E(c.k).t>0).map(c=>lineOf(c,"×"+E(c.k).t)):CARDS.filter(c=>E(c.k).w).map(c=>lineOf(c));
     copyText((tr?"Mes cartes "+GAMES[ui.game].name+" à échanger :\n":"Je cherche ces cartes "+GAMES[ui.game].name+" :\n")+l.join("\n"));return}
@@ -831,19 +1113,28 @@ document.addEventListener("keydown",ev=>{
     if(ev.key==="Tab"){const s=document.querySelector(".sheet");if(!s)return;const f=[...s.querySelectorAll("button:not(:disabled),a")],a=f[0],z=f[f.length-1],act=document.activeElement;if(!a)return;
       if(!s.contains(act)||(ev.shiftKey&&(act===a||act===s))){ev.preventDefault();(ev.shiftKey?z:a).focus()}else if(!ev.shiftKey&&act===z){ev.preventDefault();a.focus()}}
     return}
+  if(ui.view==="dex"&&ui.mode==="book"&&BK.open&&(ev.key==="ArrowLeft"||ev.key==="ArrowRight")&&!/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)&&!(ev.target.closest&&ev.target.closest("nav.tabs"))){ev.preventDefault();bookGo(ev.key==="ArrowRight"?1:-1);return}
   const tl=ev.target.closest&&ev.target.closest("nav.tabs");
   if(tl&&["ArrowLeft","ArrowRight","Home","End"].includes(ev.key)){const b=[...tl.querySelectorAll("button")],i=b.indexOf(ev.target),j=ev.key==="Home"?0:ev.key==="End"?b.length-1:(i+(ev.key==="ArrowRight"?1:-1)+b.length)%b.length;ev.preventDefault();b[j].focus();setView(b[j].dataset.view,true);return}
   if((ev.key==="Enter"||ev.key===" ")&&ev.target.classList&&ev.target.classList.contains("card")){ev.preventDefault();openSheet(ev.target.dataset.k)}});
 addEventListener("popstate",()=>{const [v,k]=location.hash.slice(1).split("/"),kk=k&&decodeURIComponent(k);if((v||"dex")!==ui.view)setView(v,false);
   if(kk&&BYK[kk]){if(!openK)lastFocus=document.activeElement;openK=kk;renderSheet()}else if(openK)closeSheet()});
-let tx=null;document.addEventListener("touchstart",e=>{tx=openK&&e.target.closest(".sheet")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+let tx=null;document.addEventListener("touchstart",e=>{tx=openK&&e.target.closest(".sheet")&&!e.target.closest(".big-img.tilt")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 document.addEventListener("touchend",e=>{if(!tx)return;const p=e.changedTouches[0],dx=p.clientX-tx[0],dy=p.clientY-tx[1];tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))navSheet(dx<0?1:-1)},{passive:true});
 // Un autre onglet a écrit : reprendre sa version au lieu de l'écraser au prochain ajout
 addEventListener("storage",e=>{try{if(e.key===LS){coll=clean(JSON.parse(e.newValue||"{}"));renderAll()}
   else if(e.key===LSP){allPurch=cleanPurch(JSON.parse(e.newValue||"[]"));renderAll()}
   else if(e.key===LSPD){const d=JSON.parse(e.newValue||"[]");if(Array.isArray(d))purchDel=d.map(String)}}catch(err){}});
 addEventListener("scroll",()=>{document.getElementById("totop").hidden=scrollY<700},{passive:true});
-let qT;document.getElementById("q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{ui.q=e.target.value;renderGrid()},120)});
+let qT;document.getElementById("q").addEventListener("input",e=>{clearTimeout(qT);const bm=ui.mode==="book"&&ui.view==="dex";qT=setTimeout(()=>{ui.q=e.target.value;if(bm)bookFind(ui.q);else renderGrid()},bm?400:120)});
+// Livre : glisser pour tourner les pages, et nouvelle mise en page quand la largeur change
+let bkP=null;document.addEventListener("pointerdown",e=>{bkP=e.target.closest&&e.target.closest("#book .bk")?[e.clientX,e.clientY]:null},{passive:true});
+document.addEventListener("pointerup",e=>{if(!bkP)return;const dx=e.clientX-bkP[0],dy=e.clientY-bkP[1];bkP=null;if(BK.open&&Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)){BK.sw=Date.now();bookGo(dx<0?1:-1)}},{passive:true});
+let bkR;addEventListener("resize",()=>{clearTimeout(bkR);bkR=setTimeout(()=>{const h=document.getElementById("book");if(ui.view==="dex"&&ui.mode==="book"&&h&&h.clientWidth!==bkLayout.w)renderBook()},160)});
+// Animation 2 : la carte foil s'incline et le reflet arc-en-ciel suit le doigt
+document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".big-img.tilt");if(!b)return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  b.style.setProperty("--rx",((y-.5)*-16).toFixed(1)+"deg");b.style.setProperty("--ry",((x-.5)*20).toFixed(1)+"deg");b.style.setProperty("--px",(x*100).toFixed(0)+"%");b.style.setProperty("--py",(y*100).toFixed(0)+"%");b.style.setProperty("--ga",".3");b.style.setProperty("--ho",".55")},{passive:true});
+document.addEventListener("pointerout",e=>{const b=e.target.closest&&e.target.closest(".big-img.tilt");if(b&&!b.contains(e.relatedTarget))["--rx","--ry","--px","--py","--ga","--ho"].forEach(v=>b.style.removeProperty(v))},{passive:true});
 document.getElementById("f-rar").addEventListener("change",e=>{ui.rar=e.target.value;renderGrid()});
 document.getElementById("f-col").addEventListener("change",e=>{ui.col=e.target.value;renderGrid()});
 document.getElementById("f-var").addEventListener("change",e=>{ui.v=e.target.value;renderGrid()});
