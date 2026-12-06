@@ -760,8 +760,10 @@ function renderSets(){const n=s=>CARDS.filter(c=>s==="all"||c.set===s).length;
     (ui.game==="hob"?'<button class="chip pref" id="lang" aria-label="Changer la langue des cartes" style="margin-left:auto">'+(ui.lang==="fr"?"🇫🇷 Français":"🇬🇧 English")+'</button>':'<span style="margin-left:auto"></span>')+'<button class="chip pref" id="cur" aria-label="Changer la devise">'+({chf:"CHF",eur:"€ EUR",usd:"$ USD"}[ui.cur])+'</button>';
   const pm=document.getElementById("prefs");if(pm)pm.innerHTML=(ui.game==="hob"?'<button class="chip" data-pref="lang">Cartes : '+(ui.lang==="fr"?"français":"anglais")+'</button>':'')+'<button class="chip" data-pref="cur">Prix en '+({chf:"CHF",eur:"euros",usd:"dollars"}[ui.cur])+'</button>'}
 const RCOL={c:"#6b7069",u:"#8d9ba6",r:"#c39a2c",m:"#d4602f",e:"#8f4fc9",s:"#d4602f",p:"#2f8f9a"};
-function countUp(el,a,b,dur){cancelAnimationFrame(countUp.raf);const t0=performance.now();
-  const f=now=>{const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);if(!el.isConnected)return;el.textContent=Math.round(a+(b-a)*e);if(u<1)countUp.raf=requestAnimationFrame(f)};countUp.raf=requestAnimationFrame(f)}
+function countUp(el,a,b,dur){cancelAnimationFrame(countUp.raf);clearTimeout(countUp.to);const t0=performance.now();
+  const f=now=>{const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);if(!el.isConnected)return;el.textContent=Math.round(a+(b-a)*e);if(u<1)countUp.raf=requestAnimationFrame(f)};countUp.raf=requestAnimationFrame(f);
+  // Filet de sécurité si le navigateur met les images en pause : afficher le vrai total quand même
+  countUp.to=setTimeout(()=>{cancelAnimationFrame(countUp.raf);if(el.isConnected)el.textContent=b},dur+250)}
 function renderProgress(){const list=CARDS.filter(inSet),own=list.filter(c=>qty(c.k)>0),pct=list.length?own.length/list.length*100:0;let val=0;list.forEach(c=>val+=valueOf(c.k));
   const seg=GAMES[ui.game].rar.map(r=>({r,n:own.filter(c=>c.r===r).length})).filter(x=>list.some(c=>c.r===x.r));
   // Le nombre de cartes monte jusqu'au vrai total à l'ouverture, quand on change de set, et quand il change
@@ -964,9 +966,11 @@ function bookTurn(a,b,L,list){if(b>0){ui.bk[bkKey()]=b;saveUI()}
   bk.insertAdjacentHTML("beforeend",under+(L.spread?'<span class="bk-spine"></span>':'')+'<span class="bk-esh"></span><div class="bk-hinge" style="left:'+hx+'px">'+st+'</div>');
   const strips=[...bk.querySelectorAll(".bk-st")],casts=[...bk.querySelectorAll(".bk-cast")],esh=bk.querySelector(".bk-esh");
   BK.anim="turn";const t0=performance.now(),dir=fwd?1:-1;bkFrame(fwd?0:1,dir,N,SW,strips,casts,esh,hx);
-  const frame=now=>{const u=Math.min(1,(now-t0)/DUR);bkFrame(fwd?u:1-u,dir,N,SW,strips,casts,esh,hx);
-    if(u<1)requestAnimationFrame(frame);else{BK.anim=null;BK.dirty=false;BK.page=b;renderBook()}};
-  requestAnimationFrame(frame)}
+  let fin=false;const end=()=>{if(fin)return;fin=true;BK.anim=null;BK.dirty=false;BK.page=b;renderBook()};
+  const frame=now=>{if(fin)return;const u=Math.min(1,(now-t0)/DUR);bkFrame(fwd?u:1-u,dir,N,SW,strips,casts,esh,hx);
+    if(u<1)requestAnimationFrame(frame);else end()};
+  // Si le navigateur met les images en pause (onglet caché, mode économie), la page finit quand même de tourner
+  requestAnimationFrame(frame);setTimeout(end,DUR+600)}
 function bkFrame(p,dir,N,SW,strips,casts,esh,hx){const e=(1-Math.cos(Math.PI*p))/2,th0=-Math.PI*e,lift=Math.sin(Math.PI*p);
   // Le bord libre part en premier, la feuille s'arrondit, puis se pose côté reliure d'abord
   const S=1.15*Math.pow(lift,.85),cc=Math.cos(Math.PI*p),bend=dir>0?-S*(cc+.35):S*(-cc+.35);
